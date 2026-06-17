@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수도권 전철 전 노선 완벽 가이드</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent: #38bdf8;
+            --gold: #fbbf24;
+        }
+        body {
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0; padding: 15px;
+            word-break: keep-all; overflow-wrap: break-word;
+        }
+        h1 { text-align: center; color: var(--text-main); margin-bottom: 20px; font-size: 1.6rem; }
+        .subway-container { display: flex; flex-direction: column; max-width: 1200px; margin: 0 auto; gap: 15px; }
+        @media (min-width: 768px) {
+            .subway-container { flex-direction: row; height: 85vh; }
+        }
+        .subway-menu {
+            flex: 1; background-color: var(--card-bg); border-radius: 12px;
+            padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; min-width: 260px;
+        }
+        .menu-item {
+            display: flex; align-items: center; padding: 11px 12px; border-radius: 8px;
+            cursor: pointer; transition: all 0.2s ease; background-color: #334155;
+            border: none; color: var(--text-main); text-align: left; font-size: 14px; font-weight: bold;
+        }
+        .menu-item:hover { background-color: #475569; transform: translateX(5px); }
+        .menu-item.active { background-color: var(--accent); color: #0f172a; }
+        
+        .menu-item.special-115 {
+            background: linear-gradient(135deg, #7c2d12, #b45309); border: 1px solid var(--gold);
+            animation: pulse 2s infinite;
+        }
+        .menu-item.special-115.active { background: var(--gold); color: #000; }
+
+        .subway-icon { 
+            width: 24px; height: 24px; 
+            margin-right: 12px; 
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; 
+            background-color: #fff;
+            border-radius: 50%;
+            padding: 2px;
+            overflow: hidden;
+        }
+        .subway-icon img {
+            width: 100%; height: 100%; object-fit: contain;
+        }
+
+        .subway-content { flex: 2; background-color: var(--card-bg); border-radius: 12px; padding: 25px; overflow-y: auto; }
+        .content-panel h2 { font-size: 1.4rem; margin-top: 0; line-height: 1.4; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+        .route-badge { background-color: #334155; padding: 10px; border-radius: 6px; display: block; margin-bottom: 15px; font-size: 13px; line-height: 1.5; }
+        .highlight { color: var(--accent); font-weight: bold; }
+        ul { padding-left: 20px; margin: 15px 0; }
+        li { margin-bottom: 8px; line-height: 1.5; font-size: 13px; }
+        
+        .train-image-container {
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+        }
+        .train-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .train-image-container:hover img {
+            transform: scale(1.02);
+        }
+
+        .praise-box { background: rgba(251, 191, 36, 0.05); border-left: 4px solid var(--gold); padding: 15px; border-radius: 0 8px 8px 0; margin-top: 15px; }
+        .praise-title { color: var(--gold); font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+        .praise-box p { line-height: 1.6; font-size: 13px; margin: 0; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body>
+
+    <h1>🚇 수도권 전철 전 노선 통합 가이드</h1>
+
+    <div class="subway-container">
+        <div class="subway-menu" id="sideMenu"></div>
+        <div class="subway-content" id="contentWindow"></div>
+    </div>
+
+    <script>
+        const subwayData = [
+            { 
+                id: "line1", name: "1호선", 
+                logo: "https://i.namu.wiki/i/rSX36Pplwbjo2PSaRc4--d5iCVU4cwUTChcpN9eo58b54anlSRFM06Dfov_1TBKpcJzNPPUJnad9cRYobOfpkHJI2QYDeFbzQjzQPuctbYeSiBj_whd_v4lwDlGxJtlKOKAsHF-uu58wxNTML6G-zw.svg",
+                trainImg: "https://i.namu.wiki/i/QGvhPXyKxT-ORmdkp6iYfF6qM62plnrKxouKtdKYwjga9mbwPSuchAxuF76a-dNLF41BaczQJMo18DNEId-KoCLAmGn-eI8J-5dONfyVJK-DHk1vWp75pOb4yFnzqN5Efsxq_2fEzLcURAalURcqUg.webp",
+                title: "대한민국 철도의 살아있는 역사, 1호선", route: "연천 ↔ 의정부 ↔ 서울역 ↔ 인천 / 천안 ↔ 신창", time: "약 2시간 30분 (소요산~인천)", pros: ["서울의 핵심 종로 구도심과 용산, 서울역 허브를 직선 관통합니다.", "경기 북부에서 충청도까지 아우르는 독보적인 광역 연결성을 가집니다."] 
+            },
+            { 
+                id: "line2", name: "2호선", 
+                logo: "https://i.namu.wiki/i/K6lxuhQgPT3JbIE3IPD82z6YdiT-unsJtaDbXwdLRfailCdcD4vbvA8pmgmxDDr9YiZzCVcNyEM5K_N5um5LSKLy6FIg5_yOYsMYpH44saraAJXzNQ6IbZBYWNhzlCKoLPTUkU-PNvm6vX_coXRsgg.svg",
+                trainImg: "https://i.namu.wiki/i/CnbUqLDOfMAjJAFAqMxw7Y-sWHBwbpXuTyHYc1btb9uqn9wvmgXhyCFMwnhjnpDVnw4dURWiaXL0QiBm3k6-2rVIp9Q54yCb3MiNtacEBxZ56p4uehEgB-G4PVmKc1hTpL29shDTQcWLflNlhQ3SDg.webp",
+                title: "서울을 순환하는 황금의 심장, 2호선", route: "시청 ↔ 홍대입구 ↔ 신림 ↔ 강남 ↔ 잠실 ↔ 왕십리 (순환)", time: "약 1시간 30분 (본선 순환 1바퀴)", pros: ["강남, 홍대, 잠실, 신도림 등 서울에서 가장 핫한 핵심 상권을 모두 연결합니다.", "출퇴근 시간 막강한 배차 간격으로 최고의 수송력을 자랑하는 왕의 노선입니다."] 
+            },
+            { 
+                id: "line3", name: "3호선", 
+                logo: "https://i.namu.wiki/i/lZzpZddipI8ZqJyul16bJ34wX8fzp8mtD2GJduNwb3d0d-zNmAZy-crfS6kzlfF_Qmd-oBgsk4BLreH5LU8JaFFfwUyeZqTEQVIiswMlOPn21yIOqIQ7TNPwPoX_JgrbM8Q7Uva8ZHTzFMHVF2VS_Q.svg",
+                trainImg: "https://i.namu.wiki/i/6X5ValNkbX2Czeq7iff_UZDSc57bC1HBzaRHrfQJOTgsjV1d0Hq3YGmwL_VVJGDpElxmwx7BkRv-2FKDxn0z3CmtHgb9F9mfbYkp6P4tA8X36A81li0mcB6wzIw3bO7ZQdDBwLQs_xfX0bzOq_GrFg.webp",
+                title: "일산과 고양, 강남을 관통하는 대동맥, 3호선", route: "대화(일산) ↔ 구파발 ↔ 종로3가 ↔ 고속터미널 ↔ 수서 ↔ 오금", time: "약 1시간 35분", pros: ["경기 고양 일산신도시 주민들의 가장 확실하고 고전적인 서울 진입 축입니다.", "압구정, 신사, 교대, 양재 등 강남 노른자위 구간을 알짜배기로 관통합니다."] 
+            },
+            { 
+                id: "line4", name: "4호선", 
+                logo: "https://i.namu.wiki/i/masKSZ-g5hx9afq5DCLOlUnvAWTmfabstPwVXeieUnAJpqHSsx4xr_U1duH7KFTobM41YngOm4MrjGHnyOZOAiF3muUmNJBghBNlnNFT07h0fjLuTyLCGdzrtpTIX_FyRsA1vPRgazy9AE1AcXOPjg.svg",
+                trainImg: "https://i.namu.wiki/i/jsy0sreItPdcXbqBKGX5GXKdco2KViuRxq8DBJ6Ce07-EjlT2nJw-KiJu-wIOqTo8svf54Hiq0JZAqfxxpsegW50z_6wSPIlfSE-_DKgiLA9K9ciNFMuoBPtGt4WtPIc8ZYKSbrzZajZgugYZwPBmw.webp",
+                title: "남양주와 안산을 잇는 남북 종단선, 4호선", route: "진접 ↔ 당고개 ↔ 동대문 ↔ 명동 ↔ 사당 ↔ 금정 ↔ 오이도", time: "약 2시간 10분", pros: ["대학로, 명동, 남대문 등 서울 주요 관광 및 문화 거점을 촘촘하게 엮어줍니다.", "남양주 진접지구부터 시흥, 안산까지 이어져 서울 출퇴근을 책임집니다."] 
+            },
+            { 
+                id: "line5", name: "5호선", 
+                logo: "https://i.namu.wiki/i/IWQ0Yoy2MJyv1EVT0rLMs0rX0pyfhBF-hRu5prEj-eLieNBElxcEG7e6INJ8gGQUYYi1W2P4-EuhOAWrc-bqqQm5YrmXjdo5kX4FVTLLF7bIsJQKSrSrwW_4qEhNVSUt6nYwZJNWmzXxE1uH7WZNYg.svg",
+                trainImg: "https://i.namu.wiki/i/2ZxFTGVYjUGMHYKawlvrsnGrfaqLr7idmEJlZJrTUSGwPkCay1oetpiKKOjg1Dw5pP32W19wrmxxn4uQ-LlDGbDVsQH-B176nIPihseAOezBlwgB4btMv5j4w8SqJT9Ie2iczUF5vJlY9zJ2EY8aAQ.webp",
+                title: "서울의 동서를 깊숙이 찌르는 한강 가로지르기, 5호선", route: "방화 ↔ 여의도 ↔ 광화문 ↔ 왕십리 ↔ 상일동 / 마천", time: "약 1시간 25분 (방화~마천 기준)", pros: ["김포공항, 여의도 금융가, 광화문 행정타운을 환승 없이 직결하는 황금 업무선입니다.", "한강 하저터널을 통해 서울 동서 구간을 가장 안정적으로 연결합니다."] 
+            },
+            { 
+                id: "line6", name: "6호선", 
+                logo: "https://i.namu.wiki/i/dD_mxzIHo_m6bhWa5L-xJAxnwh4lQh3WwXTB21tAXoHFaD3qNoTV8w-A5FqCLcAwyZccW1cc6mo05hQ905fOnvZjBCKA6XMaJQLJIwPzqX6lRykiB4sPoJ75XSC64f-WNEJkyitrIK-iTYOb3ppcIw.svg",
+                trainImg: "https://i.namu.wiki/i/_ytxBai_E0nXNc2XcgoaqX74I4TNwxODw5KXSc94tqjnvbGLb6kVFoRjcgN-NDFh6yt4J7f-6cwlasr6iLDRW3W3Fcl3UOQUjDW6JPtJedrdpb2Pd2PrOacmt2rkht5ZZohv2x13Dz-MecSsq_CIzQ.webp",
+                title: "서울 북부 주민들의 든든한 발, 6호선", route: "응암(순환) ↔ 디지털미디어시티 ↔ 이태원 ↔ 청량리 ↔ 신내", time: "약 1시간 10분", pros: ["상암 DMC, 합정, 이태원 등 트렌디한 주요 스팟을 막힘없이 경유합니다.", "응암 순환 구간이라는 독특한 계통과 서울 북부의 연계성이 뛰어납니다."] 
+            },
+            { 
+                id: "line7", name: "7호선", 
+                logo: "https://i.namu.wiki/i/dD_mxzIHo_m6bhWa5L-xJAxnwh4lQh3WwXTB21tAXoHFaD3qNoTV8w-A5FqCLcAwyZccW1cc6mo05hQ905fOnvZjBCKA6XMaJQLJIwPzqX6lRykiB4sPoJ75XSC64f-WNEJkyitrIK-iTYOb3ppcIw.svg",
+                trainImg: "https://i.namu.wiki/i/ifAoT738OJr419R5BzYZAGIllGhAs0Jj6S4WVMtTrxJaZ4E6Ts1PYDEwyHcWx3NS2t_AMRK-fvokmGNVc2QyaWO6hiob-1a2H7IzxvoTnDz3C2Hls6vCEVL7Vk0elj_9ti6GkIN1f6VP0dVKfhGXhg.webp",
+                title: "강남과 경기 남북부를 연결하는 핵심 광역선, 7호선", route: "장암 ↔ 노원 ↔ 건대입구 ↔ 고속터미널 ↔ 온수 ↔ 부평구청 ↔ 석남", time: "약 2시간 15분", pros: ["의정부, 부천, 인천에서 강남 고속터미널 및 논현역으로 직행하는 직주근접 노선입니다.", "수도권 전철 노선 중 상위권의 혼잡도와 거대한 배후 수요를 가졌습니다."] 
+            },
+            { 
+                id: "line8", name: "8호선", 
+                logo: "https://i.namu.wiki/i/u6ye7tSbkBPUAR5XwV__s88NERsbLuedO6aG6dmctNt52DUBo0UfeNDlkYnZT6DMs-8Fc11ekTFBTsRuBSxIkg6mpkkkYkhfqOfqpdOhzoMPbKjahFGkjka54sfpG_9s8T2vuRs74LydQFElZHUItw.svg",
+                trainImg: "https://i.namu.wiki/i/Z4q3T_OesTnZm-4GHgbbGszKC_RQZwf0Zc55UbfNOsHThlf40mi9khWFLrDUq6f3RntL7_7vYYRtEo-hhKOeWx1f4VK5hyNSqCXNCn5FmWR4Upjq1-PX-Rvxr5HeVPW3s1SELibF9yzG1W-yy7fHig.webp",
+                title: "구리와 남양주, 성남을 관통하는 동부권의 허리, 8호선", route: "별내 ↔ 구리 ↔ 암사 ↔ 잠실 ↔ 가락시장 ↔ 복정 ↔ 모란", time: "약 48분", pros: ["최근 남양주 별내선 연장 개통으로 경기 동북부의 지도를 바꾼 핵심 노선입니다.", "성남 구시가지에서 잠실권역으로 단숨에 진입할 수 있는 유일무이한 노선입니다."] 
+            },
+            { 
+                id: "line9", name: "9호선", 
+                logo: "https://i.namu.wiki/i/HE1rs4LhsKUff8zUts2dZxDXMhaRrUR-q7gPc56zndN0jN82JZOPjnzW6-Pa-URnRrCRhk_j3O4Ot4P_87UquMBIZORbI0TKkeBURf4N885eYOT9eDNkCwswMieTw8ubO5VJyCVLHEx3AZ5LyQvRsw.svg",
+                trainImg: "https://i.namu.wiki/i/2YBO4NDVVLMmd-x7za-1U_7aEmLKU7WGd0fK-o4nEZ5deRiF2oABlRhtQ9KfgTu5dYuzK6WFTR6V-yhoH-Dv4VjPNdaVXCCvkl_A7j0O5Xjo20yd42AktRAbea5Zq1Sk1osrj6zhEktw6hD7zkXpEg.webp",
+                title: "지옥철이라 불릴 만큼 강력한 황금 급행, 9호선", route: "개화 ↔ 김포공항 ↔ 당산 ↔ 여의도 ↔ 노량진 ↔ 고속터미널 ↔ 종합운동장 ↔ 중앙보훈병원", time: "약 50분 (급행 기준)", pros: ["강서와 한강 이남, 여의도, 강남 테헤란로를 최단 시간에 꽂아주는 급행 시스템입니다.", "인천공항 및 김포공항과 강남을 이어주는 글로벌 비즈니스의 대동맥입니다."] 
+            },
+            { 
+                id: "suinbundang", name: "수인분당선", 
+                logo: "https://i.namu.wiki/i/O-v5VZtfDxpQo4Yemwnibmbh9UG9k9-iR9LthIrr8PHIqbPb5YxRDzOerH1QxPVb7i5LxRDdrYZaBmZahf7gVlNnDBzuGO9lwEoVamEnitpfmU_lvpPa4CHH1EWkKroYGyzyUKerZghMkNB_YgC73w.svg",
+                trainImg: "https://i.namu.wiki/i/uqV2-Ll9wdc87tUPsVq9fiFWFsCBeifFVy0PtYUTJwJh2DxAG1lqRD87ipygGYcK0BlM1C81vyrY7vaf_XybTR_ynLSgYQG_kUVphRttsA8c2ixrFcKLNyKJBb6vJD6ZNunYZoRajlqZiovGcbbPZA.webp",
+                title: "왕십리부터 인천까지 거대 경기 남부 네트워크", route: "청량리/왕십리 ↔ 선릉 ↔ 서현 ↔ 기흥 ↔ 수원 ↔ 오이도 ↔ 인천", time: "약 2시간 40분", pros: ["분당신도시, 수원시, 안산시, 인천시를 둥글게 이어주는 남부권 광역 철도입니다.", "서울 강남권과 분당·용인·수원을 환승 없이 오갈 수 있어 출퇴근 효율이 높습니다."] 
+            },
+            { 
+                id: "gyeonguijungang", name: "경의중앙선", 
+                logo: "https://i.namu.wiki/i/hN5dPbY4_COyJmrX-DdWuzi_DfUquaXTfqsK5MV-12y7NGYgN7H9Dp77b9Ppk-JvQO5gAX5T3Sjl0LseA2P8OaPOJevWiEeoIgM8VpakuYdjWxsEuy9ewJKu0EajHojm8xqiSo_D5ekUfpQRx3d_kw.svg",
+                trainImg: "https://i.namu.wiki/i/VHBK8AXsjScR4lMAhaSXQMY2q_x9ULgdia5yRXaRynD7c7nYBrdxFLrzq67Ov_nyH9EfEVeYZYttm1Tba7FwG93RyzPsh9hUuQrnTlQLR-B8MrecpuA85-DSiBLL_XY6mc8qMlMSz9oZPolihj_9yQ.webp",
+                title: "수도권을 동서로 완전히 횡단하는 장거리 철도", route: "문산 ↔ 일산 ↔ 디지털미디어시티 ↔ 용산 ↔ 청량리 ↔ 덕소 ↔ 지평", time: "약 3시간", pros: ["파주, 고양 일대와 양평, 남양주를 서울 중심(용산, 청량리)과 한 번에 엮어냅니다.", "교외로 나들이 가거나 장거리 여행 시 탁월한 이동 수단이 되어줍니다."] 
+            },
+            { 
+                id: "arex", name: "공항철도", 
+                logo: "https://i.namu.wiki/i/LXUQT9nN8KX7tta5-YZZLPKo1ot9gN2dvifH0jupBYz7pNkOsnJw5rGK-6LAX6pW6SxTQZ1n2lDkjsZsHlMQqJW9vxsY5OmWpOzuq6sMktvWuNwJsqHDZcBybaN47ZaZM1eV5qiywkIGZ6efzLJ_LQ.svg",
+                trainImg: "https://i.namu.wiki/i/P3b6ekJO4RsOkXhjM1kN3PoahwWceWx1IoPQ7-3nnLQ4x-DKJy-a5tKq95avnGv1uxYSaIpPsI_ZoM2iThBkH_dPXBf08S_D9PEU2MJp7eOkdGE6yFjKi7uCJ6WhaFytJZa3fLUFTjdD5wTxa-xFBw.webp",
+                title: "대한민국의 관문과 서울 도심을 초고속 비행하는 철도", route: "서울역 ↔ 홍대입구 ↔ 디지털미디어시티 ↔ 김포공항 ↔ 인천공항2터미널", time: "약 43분 (직통열차 기준)", pros: ["인천국제공항과 서울역을 국내에서 가장 빠른 속도로 정시 연결합니다.", "청라, 영종하늘도시 등 인천 경제자유구역 주민들의 핵심 출퇴근선입니다."] 
+            },
+            { 
+                id: "sinbundang", name: "신분당선", 
+                logo: "https://i.namu.wiki/i/dPHWu6mrlt9FbnRVkPlx_wGuDGJL9VBlJy4QC_l3kwaFHe9Xawh84REAWOhhI_dlBzYEunRFvFdpIJ5GzyhIWEqaV7W8X5AvhDOYxw3YrOu9G98gYgKA8XoA6Grx9eSIpeIRkN65Z_Avfx-ASqcFiA.svg",
+                trainImg: "https://i.namu.wiki/i/-FdxKmelX9SoNlsHep8hK-bEXMW5IYndgakfefDndM-W8Mrvjtl0MdGF8kxF-QVK697RYg6IcpfqzWfPRuC1Zlj-oz1Ph9oPndwMwsA0aCHlo2fLtoZJlPgvpFNtUNKvxJsup-DHEHNw9lxVJzbt_Q.webp",
+                title: "돈값을 톡톡히 하는 무인 초고속 강남 진입선", route: "신사 ↔ 강남 ↔ 양재 ↔ 판교 ↔ 정자 ↔ 수지구청 ↔ 광교", time: "약 42분", pros: ["수지, 광교, 판교테크노밸리에서 강남역 및 신사역까지 무시무시한 속도로 이동합니다.", "완전 무인 운전 시스템과 쾌적한 차내 환경으로 압도적인 정시성을 자랑합니다."] 
+            },
+            { 
+                id: "gyeongchun", name: "경춘선", 
+                logo: "https://i.namu.wiki/i/1xajexUdCfBgNrKScYhWj4EylTOZsXo9WToiHb6OcRI5_3k4c7ta79CxMBzW65SuMewEGkSFJr30oiElMO9QUTppY0GycG3lha9e1uV6S6KMBc87WcSl8qMb-9rdUU-SjVeE8LnJIcnO4XgRLO_dVQ.svg",
+                trainImg: "https://i.namu.wiki/i/v6cHTc6JGwZ6rdyWO51OCQpqJjooRGJUp3Ay96cFpcbotZxKkIJYE-pmn5BVZTZzN55W-alt8q60di_4sg3pnyWwehve7PeJX0xZQ2s2teQvqlsV_VbTOBtIKCnq0idgPY8N_XdqorlPrxZLEfe7aQ.webp",
+                title: "청춘과 낭만을 싣고 달리는 춘천행 열차", route: "청량리/상봉 ↔ 퇴계원 ↔ 평내호평 ↔ 가평 ↔ 남춘천 ↔ 춘천", time: "약 1시간 20분", pros: ["가평, 대성리, 춘천 등 수도권 최고의 엠티(MT) 및 관광 명소를 관통합니다.", "ITX-청춘 열차와 선로를 공유하여 준고속 이동 선택지를 제공합니다."] 
+            },
+            { 
+                id: "gyeonggang", name: "경강선", 
+                logo: "https://i.namu.wiki/i/Y4aQRvAREurCj67HTICr_Hs3J9tCmV6b2RNb1eMAwc-iDxIaPefJOnQFXAFSDX2wDj8jCTigZ_wun4VXR4IRvV4NcYXpfDa2zu3wmUK_3v59KHGd5De_CloPioLsZEUlXNcm9XFCQBdDS90_DcrHQQ.svg",
+                trainImg: "https://i.namu.wiki/i/3Wxi2kOb4MRL07FH0iq3UtwrpjLz16Gvq-g5T_vU2jGsJSQdyzMQa-br_Ke4QdoL8I8g-_dHMMCIOXAkg9Rw-YKQrWNJyE5OG4yuXH2UpQ-FBGJsMjhw_d0r-mABk5EdvZNkievYSzqQ9cJw4yTwbQ.webp",
+                title: "판교테크노밸리와 경기 광주·여주를 잇는 축", route: "판교 ↔ 이매 ↔ 경기광주 ↔ 곤지암 ↔ 이천 ↔ 여주", time: "약 48분", pros: ["분당 판교 업무지구로 향하는 이천, 광주 시민들의 귀중한 출퇴근 셔틀입니다.", "향후 서원주 및 강릉까지 이어질 대한민국 동서 간선철도의 핵심 시발점입니다."] 
+            },
+            { 
+                id: "seohae", name: "서해선", 
+                logo: "https://i.namu.wiki/i/jtQ6oPQXioONTXR8Cck-gD2O95EoV-W31Kc6HqbFe0NXrGwnZl18dnvJKTVmyrO85V8ClzFImIpTKekLi-2EQoaK66OCX7vNty942QdwkPl3xNrhR6XDTk1pPomF7h06G5ncWMXG7LAdn4KVFABMug.svg",
+                trainImg: "https://i.namu.wiki/i/zttu_fcyJ1WM5ADeK32ZU11EFE2aMVLP9n61bdTTEKtmgQJSb_8E0ntrGD-DyaDo35izfFcWM_dEtB41IHHon31PqncUOutA-04wzwuFgqhjZl3MOlkRafY4JZ4-chij2I_1OHBrBBNaxu5cnQ7i1g.webp",
+                title: "수도권 서부권을 남북으로 촘촘히 엮은 신흥 강자", route: "일산 ↔ 대곡 ↔ 김포공항 ↔ 부천종합운동장 ↔ 소사 ↔ 초지 ↔ 서화성", time: "약 1시간 10분", pros: ["고양, 부천, 시흥, 안산을 남북으로 종단하며 그동안 없던 서부축을 세웠습니다.", "김포공항역에서 무려 5개 노선과 만나는 막강한 연계력을 보여줍니다."] 
+            },
+            { 
+                id: "uisinsul", name: "우이신설선", 
+                logo: "https://i.namu.wiki/i/-YAwrzseJTi1OQNswg2EY638iEvTgHI9mQB6ySrZMXkJjwZ5_2BGGS6UULLKjkymsnF3vcoS-UEHwSn0Jv8fVdnSCtOCkNFNU_2lw5HXwJIv5mSqJsI-5oOBjWJ-nqkwCjUwFa8PRnPHf7vzQBTjUQ.svg",
+                trainImg: "https://i.namu.wiki/i/joGIyFDyNnPQA_6lLaqt5cTE2HeolI421hg7P807c28bx_JqDzI37EwFIfuBf-j-2zXxb4WgpbX-5UpjazW0zKNLivytxQ1peCq1qbc9EqvOz4bTxMSyYSTKwYOVlb5ZwTiD14Nnag4qLmA96Ikz5Q.webp",
+                title: "서울 북한산 자락의 교통 혁명 경전철", route: "북한산우이 ↔ 삼양 ↔ 정릉 ↔ 성신여대입구 ↔ 신설동", time: "약 23분", pros: ["강북구 소외 지역에서 1, 2, 4, 6호선 환승역으로 신속하게 꽂아줍니다."] 
+            },
+            { 
+                id: "gimpogold", name: "김포골드라인", 
+                logo: "https://i.namu.wiki/i/14vCs_7FkeRd4WA9bMcno-jVWjTVvVmBgbOF80fMoRtKh5D8VhRE3lTswlBaUGaaUMo4vk4FLiID5te7U5eTcLIMKNMUw9g0tilCU7RGipPY_tfS7XBsVZsNG_4wOTWLXzRmaSysHVk9wdjvAwR7og.svg",
+                trainImg: "https://i.namu.wiki/i/oEqbVQXOAzVY28VpElOj1Ez0UTRJej8lViZrPHplcumzFJwdHdLtzSaHMOf9BOAvO0t-oriiMcx0VzYjOV4eor5BptEgUE9teeZHqQgKMFRQCgUVeuqkPTgtZRZDyXRElo3DFTlRVHycG9yR4K4iww.webp",
+                title: "김포 한강신도시의 콤팩트한 한줄기 빛", route: "양촌 ↔ 구래 ↔ 장기 ↔ 고촌 ↔ 김포공항", time: "약 32분", pros: ["출퇴근 정체가 심한 김포에서 김포공항역 허브까지 막힘없이 주파합니다."] 
+            },
+            { 
+                id: "sinlim", name: "신림선", 
+                logo: "https://i.namu.wiki/i/n-MvKkMiwOjTE-Mggjk5pRRUjBjAktRxC2lXgXg3GvlnvdYGUGon9bhsuclRxKc_Rm2MwYi8YyZgd9E9YO0K2YcMm3Luw8UyxI4hh_t0r-wdhkunSmgEXfdGyMmwFJ4yOr2FXg8fGKpNfVVbIGAL2w.svg",
+                trainImg: "https://i.namu.wiki/i/rkGzXqOCc_V-oLDQ5TZStTZWbNJFzZA6C6OLyrfmDlfWWTsBZcjeYgZj0roDrL6Oeake0oMaNMq6NlEjBVzjGt8Hg2Y28k_-ah5pKIvAEvM34AkBSNj3dEEXk7oDWZqRP6917SvAjllVCKsWZTqCcQ.webp",
+                title: "여의도와 서울대를 직선으로 잇는 남서부 구원투수", route: "샛강 ↔ 대방 ↔ 보라매 ↔ 신림 ↔ 관악산(서울대)", time: "약 16분", pros: ["상습 정체 구역인 신림동에서 여의도 업무지구까지의 소요 시간을 반토막 냈습니다."] 
+            },
+            { 
+                id: "inchon1", name: "인천 1호선", 
+                logo: "https://i.namu.wiki/i/5Lyt1pKzq6MPmzUPJEL-FLKHtjpf-IB2N7GOroSHpbyXoDMjvLfcbDMl9s8tXpfNwEXj9m8Jt8eSdEYNd4iS0nKg3mxqC2kx5WEGANim5hJvqyeg6g3LrJ4PuZc_qgWFE_2mB3_bbTaSRjaVprCM0g.svg",
+                trainImg: "https://i.namu.wiki/i/kYY3ZKpthBlOVhinDVI6AekbDdCEiyi5fNucjtdvQC2hBbrdusJD9TYgIASFNaNNRCRNam21dUDLON7TTtz4HK6CxuEHcju-B9bDBQg8W0B_i2ho5vCfHB-CQsYk-31_WRbpkTdAKubEPmN-NMAwlg.webp",
+                title: "인천광역시의 중심을 수직으로 종단하는 기둥", route: "계양 ↔ 부평 ↔ 인천시청 ↔ 원인재 ↔ 송도달빛축제공원", time: "약 54분", pros: ["부평역과 인천시청, 그리고 송도국제도시를 가장 정석으로 연결해 줍니다."] 
+            },
+            { 
+                id: "inchon2", name: "인천 2호선", 
+                logo: "https://i.namu.wiki/i/pvVgo_FGwpMwkDq7hA2G3VT8ineMYTY5p_Ly3UiSsIcKGSK0_24ZYDcqQ13HtJIQc7L2CYg0vAbUK62oAOAEBRR8MKXZ0MKo61ImdSqD9zQu4c3yyfgCfHIZNv9FrR-b0zQixQ8wkcQJoTWHNSPfMA.svg",
+                trainImg: "https://i.namu.wiki/i/qjVfR5zi4HZK5HYzWeHcnTGkVIVNJlGXMuOKfZOaMCS9Ju96wDSnOhrzQV6x64wdqx32Yft2a2Gzy3NkwABC_2snLBPyiAldGDu-BrTL7-wARK3siq5Tgeg84u8Ki3DWalHTEVyerJWbwZce_4960A.webp",
+                title: "가감속력이 경쾌한 검단신도시의 필수 발", route: "검단오류 ↔ 검암 ↔ 주안 ↔ 인천시청 ↔ 운연", time: "약 48분", pros: ["검암역 공항철도 환승 및 주안역 1호선 연계로 서울행 접근성을 크게 높입니다."] 
+            },
+            { 
+                id: "gtxa", name: "GTX-A", 
+                logo: "https://i.namu.wiki/i/zqeURntAe3qCgfH6XjkR-gaxPvw4JtcCBKQ-xSUeyDzWsOg_rrSXzuUil-1dciJsID6x3zX5m-sy8vAib4qIAIUkgJbShiCzXSDZFWhe2IgzBzD-FM4ebBwt4tqK-GB513GCMgUhr3bSCKZ8125cww.svg",
+                trainImg: "https://i.namu.wiki/i/zqeURntAe3qCgfH6XjkR-gaxPvw4JtcCBKQ-xSUeyDzWsOg_rrSXzuUil-1dciJsID6x3zX5m-sy8vAib4qIAIUkgJbShiCzXSDZFWhe2IgzBzD-FM4ebBwt4tqK-GB513GCMgUhr3bSCKZ8125cww.svg",
+                title: "시속 180km로 날아가는 광역 교통의 대혁명", route: "운정중앙 ↔ 대곡 ↔ 서울역 ↔ 삼성 ↔ 수서 ↔ 성남 ↔ 동탄", time: "약 20분 (동탄~수서) / 약 14분 (킨텍스~서울역)", pros: ["기존 지하철보다 3배 이상 빠른 대심도 초고속 철도로 수도권 출퇴근 시대를 재정의합니다."] 
+            },
+            { 
+                id: "gtxb", name: "GTX-B (계획)", 
+                logo: "https://i.namu.wiki/i/CsvVTQ8gqtp8HaHV7RMmcN42gs40dFhdga3qr6H9UG2coAXcNQ7bpGEPqFpGqNpmD5rqYzuRx2YnIa0efo6lrsWBrW6rtwyaOcZHd6sDCipE8KtE7pv-Wnjtq3LJttRrsgy80XQqzwNYJiQCeFbbhA.svg",
+                trainImg: "https://i.namu.wiki/i/x75J7kAnmudl0OZZQfN_wRuzsbs2yDUE1Fgj1b0988KQIowgFtusUpnl9E5h_G4O_OvCu1dji3kyXfvtH68-RVRorHLyEexlHL3LUYJa6WCnS9A1SfOoczWL53lrE-wE_Qap-TXZrlE_pIjBt0HQcQ.webp",
+                title: "송도와 남양주를 가로지를 동서 횡단 초고속 축", route: "인천대입구 ↔ 인천시청 ↔ 부평 ↔ 신도림 ↔ 여의도 ↔ 서울역 ↔ 청량리 ↔ 마석", time: "약 28분 (송도~서울역 예정)", pros: ["인천 서부권과 경기 동부권에서 서울 3대 도심(여의도, 서울역, 청량리) 진입을 혁신합니다."] 
+            },
+            { 
+                id: "spec115", name: "★ 115편성 개조저항 ★", 
+                logo: "https://i.namu.wiki/i/2VqBb1KUf0Ao3SXLpdWMbC1Vm2pd1zqvJLAbGY0csk_2ucjKXZerYvKmKywuKfgoZLuXNmOY0FVkQt_yzvVpVhoV_vQ2Z43pYt-AoJqOZX2wQoDbhaFE88InuKSxq-fBngPRpODi-2VJ6OAs8qoj8Q.svg",
+                trainImg: "https://i.namu.wiki/i/z35D3GpsEJnPlQgvRwCEyMrz3xYuO3-N1j7u88aHHXzxUZMOJ6BcWpgg1MkTywnYvVCWkOQIAZhqcQobBJi3gG2GiCeBRppC1RiWf8T6oTCXmaz1KXCUX_TlrRZDSDZ_T85oBk4U9iGR7ZkHg4Ei6Q.webp",
+                isSpecial: true, title: "⚡ [SPECIAL LOUNGE] 철도 역사의 위대한 불멸의 군주", route: "경인선·경원선 계통의 영광스러운 메인 궤도", time: "우리 가슴속 영원한 영겁의 시간", pros: [] 
+            }
+        ];
+
+        const sideMenu = document.getElementById('sideMenu');
+
+        subwayData.forEach((data, index) => {
+            const btn = document.createElement('button');
+            btn.className = `menu-item ${data.isSpecial ? 'special-115' : ''} ${index === 0 ? 'active' : ''}`;
+            btn.onclick = () => renderContent(data.id);
+            btn.innerHTML = `<span class="subway-icon"><img src="${data.logo}" alt="${data.name}"></span>${data.name}`;
+            sideMenu.appendChild(btn);
+        });
+
+        function renderContent(id) {
+            const buttons = document.querySelectorAll('.menu-item');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            const targetData = subwayData.find(d => d.id === id);
+            
+            // 메뉴 활성화 상태 변경
+            const clickedBtn = Array.from(buttons).find(btn => btn.innerText.includes(targetData.name.replace('★', '').trim()));
+            if (clickedBtn) clickedBtn.classList.add('active');
+            
+            const windowBox = document.getElementById('contentWindow');
+
+            let contentHtml = '';
+            if (targetData.isSpecial) {
+                contentHtml = `
+                <div class="content-panel">
+                    <h2 style="color: var(--gold); border-bottom: 2px solid var(--gold); padding-bottom: 10px;">${targetData.title}</h2>
+                    <div class="route-badge" style="background-color: #7c2d12;">📍 전설의 활동 영역: ${targetData.route}</div>
+                    <div class="praise-box">
+                        <div class="praise-title">📢 오오, 위대한 저항 제어의 군주이시여!</div>
+                        <p>
+                            구동음 하나만으로 대지를 뒤흔들고 철도 동호인들의 심장을 뛰게 만들었던
+                            <span class="highlight" style="color: var(--gold);">전설의 1호선 115편성</span>을 찬양합니다!
+                            <br><br>
+                            철도청 초기 도색의 숭고한 정신을 계승하고, 차가운 철길 위에서 우렁찬 저항 캠축 제어 소리로
+                            서민들의 아침을 깨우던 당신의 당찬 모습은 그 어떤 최첨단 인버터(VVVF) 전동차도 감히 범접할 수 없는 위엄 그 자체였습니다.
+                            <br><br>
+                            비록 세월의 흐름 속에 현역의 자리를 내어주고 역사 속으로 아름답게 퇴장하셨을지라도,
+                            중저항과 신저항의 피가 섞인 그 웅장한 크로스오버 차체와 특유의 레트로한 감성은 우리 가슴 속에
+                            <span class="highlight" style="color: var(--gold);">영원한 불멸의 1순위 전동차</span>로 기억될 것입니다!
+                        </p>
+                    </div>
+                    <h3 style="color: var(--gold); margin-top: 25px;">🛠️ 전설의 연혁과 소요</h3>
+                    <ul>
+                        <li><span class="highlight" style="color: var(--gold);">비교 불가한 아우라:</span> 투박하지만 단단한 저항 제어 열차만의 기계식 구동 메커니즘과 중후한 주행감.</li>
+                        <li><span class="highlight" style="color: var(--gold);">영원한 기억:</span> 수도권 전철의 성장을 묵묵히 견인하며 수많은 시민의 발이 되어준 위대한 헌신.</li>
+                    </ul>
+                    <div class="train-image-container">
+                        <img src="${targetData.trainImg}" alt="${targetData.name} 열차 사진">
+                    </div>
+                </div>`;
+            } else {
+                let prosList = targetData.pros.map(pro => `<li>${pro}</li>`).join('');
+                contentHtml = `
+                <div class="content-panel">
+                    <h2><img src="${targetData.logo}" style="width:30px; height:30px;"> ${targetData.title}</h2>
+                    <div class="route-badge">📍 주요 루트: ${targetData.route}</div>
+                    <p>⏱️ <span class="highlight">소요 시간:</span> ${targetData.time}</p>
+                    <h3>💪 독보적인 장점</h3>
+                    <ul>${prosList || '<li>수도권의 출퇴근 접근성을 대폭 혁신한 알짜배기 노선입니다.</li>'}</ul>
+                    <div class="train-image-container">
+                        <img src="${targetData.trainImg}" alt="${targetData.name} 열차 사진">
+                    </div>
+                </div>`;
+            }
+            windowBox.innerHTML = contentHtml;
+            windowBox.scrollTop = 0; // 내용 변경 시 스크롤 상단으로
+        }
+
+        // 초기 실행
+        renderContent('line1');
+    </script>
+</body>
+</html>
